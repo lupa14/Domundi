@@ -307,14 +307,11 @@
             }
 
             function applySound() {
-                if (window.cc && cc.audioEngine) {
-                    if (enabled) {
-                        cc.audioEngine.resumeAll();
-                    } else {
-                        cc.audioEngine.pauseAll();
-                    }
-                }
-                refreshButton();
+               if (window.cc && cc.audioEngine) {
+        cc.audioEngine.setEffectsVolume(enabled ? 1 : 0);
+        cc.audioEngine.setMusicVolume(enabled ? 1 : 0);
+    }
+    refreshButton();
             }
 
             button.addEventListener('click', function (event) {
